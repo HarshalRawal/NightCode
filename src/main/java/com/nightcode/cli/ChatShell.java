@@ -1,19 +1,18 @@
 package com.nightcode.cli;
 
+import com.nightcode.agent.AgentLoop;
 import com.nightcode.agent.Conversation;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClientException;
 
 import java.util.Scanner;
 
 @Component
+@AllArgsConstructor
 public class ChatShell {
 
-    private final Conversation conversation;
-
-    public ChatShell(Conversation conversation) {
-        this.conversation = conversation;
-    }
+    private final AgentLoop agentLoop;
 
     public void start() {
         Scanner scanner = new Scanner(System.in);
@@ -39,7 +38,7 @@ public class ChatShell {
 
             // 3. Send message to conversation
             try {
-                String response = conversation.ask(line);
+                String response = agentLoop.run(line);
                 System.out.println(response);
 
             } catch (RuntimeException e) {

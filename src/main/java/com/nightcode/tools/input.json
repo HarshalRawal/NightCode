@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "query": {
+      "type": "string",
+      "description":"the file path to from which you want to read the content"
+    }
+  },
+  "required": ["query"]
+}
