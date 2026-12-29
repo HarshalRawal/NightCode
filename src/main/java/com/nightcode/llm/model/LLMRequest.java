@@ -13,6 +13,7 @@ public record LLMRequest(
         @JsonProperty("max_tokens")
         int maxTokens,
         List<Message> messages,
-        List<ToolDefinition> tools
+        List<ToolDefinition> tools,
+        String system
 ) {
 }

@@ -13,10 +13,9 @@ import java.util.Scanner;
 public class ChatShell {
 
     private final AgentLoop agentLoop;
+    private final Scanner scanner;
 
     public void start() {
-        Scanner scanner = new Scanner(System.in);
-
         System.out.println("Welcome to NightCode. Type 'exit' to quit.");
 
         while (true) {

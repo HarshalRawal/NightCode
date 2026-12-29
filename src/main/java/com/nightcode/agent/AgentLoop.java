@@ -50,11 +50,12 @@ public class AgentLoop {
                         .maxTokens(nightCodeProperties.maxTokens())
                         .messages(conversation.messages())
                         .tools(toolRegistry.definitions())
+                        .system(SystemPrompt.TEXT)
                         .build();
 
-                logJson("REQUEST (round " + (round + 1) + ")", llmRequest); // TEMP LOG
+                //logJson("REQUEST (round " + (round + 1) + ")", llmRequest); // TEMP LOG
                 LLMResponse llmResponse = llmClient.send(llmRequest);
-                logJson("RESPONSE (round " + (round + 1) + ")", llmResponse); // TEMP LOG
+                //logJson("RESPONSE (round " + (round + 1) + ")", llmResponse); // TEMP LOG
 
                 if ("tool_use".equals(llmResponse.stopReason())) {
 
